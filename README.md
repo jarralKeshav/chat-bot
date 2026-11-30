@@ -1,31 +1,59 @@
-# chat-bot
-A very simple Chat bot using the spring AI
+# 🤖 chat-bot
 
-used the Nvidia nim api from [NVIDIA](https://build.nvidia.com/models)
+A simple AI chatbot built with **Spring Boot** and **Spring AI**, powered by the [NVIDIA NIM API](https://build.nvidia.com).
 
-Backend stream in windows works with:
-basic : curl.exe -X POST -G "http://localhost:8080/chat" --data-urlencode "message=<YOUR MESSAGE>"
-stream: curl.exe -N --get "http://localhost:8080/stream" --data-urlencode "message=<YOUR MESSAGE>"
+## 🛠️ Tech Stack
 
+- Java 21
+- Spring Boot 4.2
+- Spring AI 2.1 (OpenAI starter, pointed at NVIDIA NIM)
+- Model: `nvidia/nemotron-3.5-lightning-30b-a3b`
 
-#Starting the app
-In the same terminal set the env. for the Nvidia nim api key using this command:
+## ⚙️ Setup
 
-  $env:NVIDIA_API_KEY="nvapi-*****"
+### 1. Get an API key
+Create a free key at [build.nvidia.com](https://build.nvidia.com).
 
-Check if this is set:
+### 2. Set the API key (PowerShell)
+```powershell
+$env:NVIDIA_API_KEY="nvapi-*****"
+```
 
-  echo $env:NVIDIA_API_KEY   
+Verify it's set:
+```powershell
+echo $env:NVIDIA_API_KEY
+```
 
-In the same terminal start the spring-boot java app using this :
+### 3. Run the app
+In the **same terminal**:
+```powershell
+.\mvnw spring-boot:run
+```
 
-  .\mvnw spring-boot:run
+The app starts at `http://localhost:8080`.
 
-In another teminal run the commands :
+## 🚀 Usage
 
-  Backend stream in windows works with:
-    Basic : curl.exe -X POST -G "http://localhost:8080/chat" --data-urlencode "message=<YOUR MESSAGE>"
-    Stream: curl.exe -N --get "http://localhost:8080/stream" --data-urlencode "message=<YOUR MESSAGE>"
+Open **another terminal** and try:
 
+### Chat (full response)
+```powershell
+curl.exe -X POST -G "http://localhost:8080/chat" --data-urlencode "message=Hello!"
+```
 
+### Stream (word by word)
+```powershell
+curl.exe -N --get "http://localhost:8080/stream" --data-urlencode "message=Tell me a story about a thirsty crow"
+```
 
+## 📡 Endpoints
+
+| Method | Endpoint  | Param     | Description                 |
+|--------|-----------|-----------|-----------------------------|
+| POST   | `/chat`   | `message` | Returns the full response   |
+| GET    | `/stream` | `message` | Streams the response live   |
+
+## ⚠️ Notes
+
+- The key is set only for the current terminal session. Set it again whenever you open a new terminal.
+- Never commit your real API key.
